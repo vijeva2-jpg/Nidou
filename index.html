@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbf8fc"><meta name="description" content="Nidou — plateforme de mise en relation avec des doulas indépendantes. Découvrez notre concept et notre étude stratégique INSEEC."><title>Nidou — Bien entourés dès les premiers instants</title>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbf8fc"><link rel="icon" type="image/png" href="assets/favicon.png?v=2"><link rel="apple-touch-icon" href="assets/favicon.png?v=2"><meta name="description" content="Nidou — plateforme de mise en relation avec des doulas indépendantes. Découvrez notre concept et notre étude stratégique INSEEC."><title>Nidou — Bien entourés dès les premiers instants</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500,25,1;9..144,600,25,1&display=swap');
 :root{--ink:#4c3d59;--muted:#817589;--rose:#f7dce9;--blue:#dbedfa;--lilac:#e8def8;--yellow:#fff0cf;--mint:#e4f1e9;--paper:#fffcfd;--line:#eae4ed;--shadow:0 18px 65px rgba(82,58,93,.085)}
@@ -286,13 +286,13 @@ body.is-home{background:#192742}
 .orbit-icon,.nav-icon{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
 
 /* Jour 2 — Orbite 11 bulles, Équipe Commando, Branding, Stratégie & Finance */
-.nidou-sky-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;pointer-events:none}
-.launch-center{position:relative;z-index:10}
-.launch-bottom{z-index:10}
-.launch.has-webgl .launch-deco{opacity:.14;z-index:0}
+.nidou-sky-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.nidou-storks-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;pointer-events:none;opacity:.88}
+body:not(.is-home) #app,body:not(.is-home) .footer{position:relative;z-index:1}
+.launch-center{position:relative;z-index:2}
+.launch-bottom{z-index:2}
+.launch.has-webgl .launch-deco{opacity:.14}
 .launch.has-webgl .orbit-menu:before{border-color:#dcd4f536}
-.launch.has-webgl .launch-logo{text-shadow:0 6px 28px #111b36cc}
-.launch.has-webgl .launch-subtitle,.launch.has-webgl .orbit-hint{text-shadow:0 2px 14px #111b36e6}
 .launch-crest{width:132px;height:auto;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
 .launch-crest img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 22px #0c143066)}
 @media(max-width:650px){.launch-crest{width:104px;margin-bottom:6px}}
@@ -377,7 +377,7 @@ const hero=(title,subtitle,tone,emoji,eye)=>'<section class="pagehero '+tone+'">
 const card=(tag,title,body,tone='')=>'<article class="card '+tone+'"><span class="tag">'+tag+'</span><h3>'+title+'</h3><p>'+body+'</p></article>';
 const sources='<section class="references"><h2 class="sectiontitle">Sources et repères</h2><ul><li><a href="https://www.insee.fr/" target="_blank" rel="noopener noreferrer">INSEE</a> — démographie et naissances</li><li><a href="https://www.santepubliquefrance.fr/" target="_blank" rel="noopener noreferrer">Santé publique France</a> — santé mentale périnatale</li><li><a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">CNIL</a> — protection des données personnelles</li><li><a href="https://www.economie.gouv.fr/dgccrf" target="_blank" rel="noopener noreferrer">DGCCRF</a> — obligations des plateformes</li><li><a href="https://doulas.info/" target="_blank" rel="noopener noreferrer">Doulas de France</a> — rôle et limites de la doula</li></ul><p class="smallnote">Analyse qualitative de projet, novembre 2026. Les appréciations d’intensité et les hypothèses commerciales ne sont pas issues d’une enquête terrain.</p></section>';
 const pages={
-home:()=>'<section class="launch" aria-label="Accueil Nidou"><canvas id="nidou-sky" class="nidou-sky-canvas" aria-hidden="true"></canvas><div class="launch-deco deco-cloud cloud-left" aria-hidden="true">☁</div><div class="launch-deco deco-cloud cloud-right" aria-hidden="true">☁</div><div class="launch-deco moon" aria-hidden="true">☾</div><div class="launch-deco star star-one" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M50 0 61 38 100 50 61 62 50 100 39 62 0 50 39 38Z"/></svg></div><div class="launch-deco star star-two" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M44 2h12l3 32 24-22 9 9-22 24 28 0v12H70l22 24-9 9-24-22-3 30H44l-3-30-24 22-9-9 22-24H2V45h28L8 21l9-9 24 22Z"/></svg></div><div class="launch-center"><div class="launch-crest"><img src="assets/logo-nidou-white.png" alt="Logo Nidou : cigogne"></div><div class="launch-logo">nidou<span>.</span></div><p class="launch-subtitle">Bien entourés, dès les premiers instants.</p><div class="orbit-menu" aria-label="Explorer les rubriques"><a class="orbit-item launch-pink" href="#/interface" aria-label="Prototype"><span class="orbit-icon" aria-hidden="true">🧸</span><span class="orbit-label">Prototype</span></a><a class="orbit-item launch-lilac" href="#/swot" aria-label="SWOT"><span class="orbit-icon" aria-hidden="true">🧩</span><span class="orbit-label">SWOT</span></a><a class="orbit-item launch-yellow" href="#/porter" aria-label="Porter"><span class="orbit-icon" aria-hidden="true">⚖️</span><span class="orbit-label">Porter</span></a><a class="orbit-item launch-blue" href="#/pestel" aria-label="PESTEL"><span class="orbit-icon" aria-hidden="true">🌍</span><span class="orbit-label">PESTEL</span></a><a class="orbit-item launch-green" href="#/bmc" aria-label="BMC"><span class="orbit-icon" aria-hidden="true">🧱</span><span class="orbit-label">BMC</span></a><a class="orbit-item launch-pink" href="#/concurrents" aria-label="Concurrents"><span class="orbit-icon" aria-hidden="true">🔎</span><span class="orbit-label">Concurrents</span></a><a class="orbit-item launch-blue" href="#/materiel" aria-label="Budget & achats"><span class="orbit-icon" aria-hidden="true">💰</span><span class="orbit-label">Budget & achats</span></a><a class="orbit-item launch-lilac" href="#/interview" aria-label="Entretien terrain"><span class="orbit-icon" aria-hidden="true">💬</span><span class="orbit-label">Entretien</span></a><a class="orbit-item launch-yellow" href="#/equipe" aria-label="Équipe & Marque"><span class="orbit-icon" aria-hidden="true">🦢</span><span class="orbit-label">Équipe & Marque</span></a><a class="orbit-item launch-green" href="#/strategie" aria-label="Stratégie & Prix"><span class="orbit-icon" aria-hidden="true">🎯</span><span class="orbit-label">Stratégie & Prix</span></a><a class="orbit-item launch-blue" href="#/finance" aria-label="Finance & CR 3 ans"><span class="orbit-icon" aria-hidden="true">📊</span><span class="orbit-label">Finance & CR</span></a></div><p class="orbit-hint">Survolez ou sélectionnez une bulle pour découvrir une rubrique</p></div><div class="launch-bottom" aria-hidden="true"><svg class="footer-spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z"/></svg><span>projet INSEEC · 2026</span><svg class="footer-spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z"/></svg></div></section>',
+home:()=>'<section class="launch" aria-label="Accueil Nidou"><canvas id="nidou-sky" class="nidou-sky-canvas" aria-hidden="true"></canvas><div class="launch-deco deco-cloud cloud-left" aria-hidden="true">☁</div><div class="launch-deco deco-cloud cloud-right" aria-hidden="true">☁</div><div class="launch-deco moon" aria-hidden="true">☾</div><div class="launch-deco star star-one" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M50 0 61 38 100 50 61 62 50 100 39 62 0 50 39 38Z"/></svg></div><div class="launch-deco star star-two" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><path fill="currentColor" d="M44 2h12l3 32 24-22 9 9-22 24 28 0v12H70l22 24-9 9-24-22-3 30H44l-3-30-24 22-9-9 22-24H2V45h28L8 21l9-9 24 22Z"/></svg></div><div class="launch-center"><div class="launch-crest"><img src="assets/logo-nidou-white.png" alt="Logo Nidou : cigogne"></div><div class="launch-logo">nidou<span>.</span></div><p class="launch-subtitle">Votre cocon post-partum, clé en main.</p><div class="orbit-menu" aria-label="Explorer les rubriques"><a class="orbit-item launch-pink" href="#/interface" aria-label="Prototype"><span class="orbit-icon" aria-hidden="true">🧸</span><span class="orbit-label">Prototype</span></a><a class="orbit-item launch-lilac" href="#/swot" aria-label="SWOT"><span class="orbit-icon" aria-hidden="true">🧩</span><span class="orbit-label">SWOT</span></a><a class="orbit-item launch-yellow" href="#/porter" aria-label="Porter"><span class="orbit-icon" aria-hidden="true">⚖️</span><span class="orbit-label">Porter</span></a><a class="orbit-item launch-blue" href="#/pestel" aria-label="PESTEL"><span class="orbit-icon" aria-hidden="true">🌍</span><span class="orbit-label">PESTEL</span></a><a class="orbit-item launch-green" href="#/bmc" aria-label="BMC"><span class="orbit-icon" aria-hidden="true">🧱</span><span class="orbit-label">BMC</span></a><a class="orbit-item launch-pink" href="#/concurrents" aria-label="Concurrents"><span class="orbit-icon" aria-hidden="true">🔎</span><span class="orbit-label">Concurrents</span></a><a class="orbit-item launch-blue" href="#/materiel" aria-label="Budget & achats"><span class="orbit-icon" aria-hidden="true">💰</span><span class="orbit-label">Budget & achats</span></a><a class="orbit-item launch-lilac" href="#/interview" aria-label="Entretien terrain"><span class="orbit-icon" aria-hidden="true">💬</span><span class="orbit-label">Entretien</span></a><a class="orbit-item launch-yellow" href="#/equipe" aria-label="Équipe & Marque"><span class="orbit-icon" aria-hidden="true">🦢</span><span class="orbit-label">Équipe & Marque</span></a><a class="orbit-item launch-green" href="#/strategie" aria-label="Stratégie & Prix"><span class="orbit-icon" aria-hidden="true">🎯</span><span class="orbit-label">Stratégie & Prix</span></a><a class="orbit-item launch-blue" href="#/finance" aria-label="Finance & CR 3 ans"><span class="orbit-icon" aria-hidden="true">📊</span><span class="orbit-label">Finance & CR</span></a></div><p class="orbit-hint">Survolez ou sélectionnez une bulle pour découvrir une rubrique</p></div><div class="launch-bottom" aria-hidden="true"><svg class="footer-spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z"/></svg><span>projet INSEEC · 2026</span><svg class="footer-spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z"/></svg></div></section>',
 interview:()=>'<div class="shell page">'+hero('Entretien terrain n° 1','Le guide de présentation du concept, puis le premier retour oral recueilli.','purple','♡','07 / Validation du besoin')+'<section class="interview-script" aria-labelledby="interview-script-title"><div class="interview-script-head"><span class="tag">Guide d’entretien · Présentation du concept</span><h2 id="interview-script-title">Questionnaire d’interview</h2><p>Texte de présentation à lire avant de recueillir les réactions des personnes interrogées.</p></div><div class="interview-script-pitch"><p>Une <strong>doula</strong> accompagne les futurs et jeunes parents, notamment pendant la période du <strong>post-partum</strong>, après la naissance. Son rôle est d’apporter une présence, de l’écoute et un soutien pratique et émotionnel à la famille.</p><p>Selon les professionnelles et les prestations proposées, cet accompagnement peut comprendre une aide à l’organisation du quotidien, à la préparation des repas ou à certaines tâches domestiques légères. La doula intervient dans un cadre <strong>non médical</strong> : elle ne remplace pas une sage-femme, un professionnel de santé ou un service de garde d’enfants.</p><p><strong>Nidou</strong> est un projet de plateforme mettant en relation jeunes parents et doulas. Sur le principe d’une prise de rendez-vous simplifiée, à la manière de Doctolib, les parents pourraient comparer les offres, choisir un créneau et réserver une prestation en quelques clics.</p></div><h3>Les trois questions posées</h3><ol class="interview-questions"><li>Que pensez-vous de ce concept ?</li><li>Est-ce un service que vous pourriez utiliser ? Pourquoi ?</li><li>Quel montant horaire seriez-vous prêt(e) à payer pour une telle prestation ?</li></ol><p class="interview-script-note">Guide de présentation du concept pour l’exercice INSEEC. Les prestations varient selon les doulas et leur champ d’intervention.</p></section><h2 class="sectiontitle">Premier entretien recueilli</h2><div class="interview-columns"><article class="card interview-raw"><span class="tag">Transcription brute</span><p>Si la plate-forme est aussi simple que celle de Doctolib, je pense que ça peut être une grande aide. Après je ne suis pas très bien informé sur ce qui Dola en réalité, et jusqu’à quelle mesure elle peut m’aider sur le principe ça me paraît être une bonne aide. Je pourrais potentiellement l’utiliser en fonction des tarifs proposés par les douleurs. Je pense que niveau tarifaire je serai prête à payer comme une femme de ménage, j’imagine du style 30 40 € par heure j’imagine après, j’ai pas en tête la tarification mais je pense que pour une aide 2 3 heures par semaine serait pas mal à hauteur de 30 40 €, je dirais potentiellement les premiers temps faire appel à cette douleur là de nuit, si ça existe pour passer les premières nuits avec elle pour moi me reposer au moins une ou deux nuits complète</p><p class="interview-footnote">Transcription automatique transmise telle quelle, avec ses éventuelles erreurs de reconnaissance.</p></article><article class="card interview-recap"><span class="tag">Résumé en 4 points</span><ul><li><strong>Intérêt :</strong> oui, si la réservation est aussi simple que Doctolib.</li><li><strong>Frein :</strong> rôle de la doula mal connu.</li><li><strong>Budget évoqué :</strong> 30–40 €/h, pour 2–3 h par semaine.</li><li><strong>Besoin fort :</strong> aide nocturne pour pouvoir dormir.</li></ul><p class="interview-takeaway"><strong>Pour Nidou :</strong> expliquer les services, afficher les tarifs, simplifier la réservation et vérifier l’existence de prestations de nuit.</p></article></div><p class="smallnote">Premier témoignage qualitatif anonymisé (n = 1), novembre 2026. Ce retour ne représente pas une validation statistique du marché ; les prestations de nuit évoquées restent à vérifier auprès des doulas.</p></div>',
 concurrents:()=>'<div class="shell page">'+hero('Concurrents & tarifs','Le marché existe déjà : Nidou veut simplifier le choix et la réservation, tout en se rémunérant par commission sur les prestations.','rose','🔎','05 / Étude concurrentielle')+'<div class="cards2">'+card('Annuaire · Alternative indirecte','Doulas de France','L’annuaire national permet de trouver et contacter des doulas. Il ne propose pas, dans le parcours étudié, un panier de réservation et paiement centralisé entre plusieurs professionnelles. <a href="https://doulas.info/annuaire/" target="_blank" rel="noopener noreferrer">Consulter l’annuaire ↗</a>','sky')+card('Prestation · Exemple concret','Amandine Doula','Prix affichés : <strong>60 € pour 1 h 30</strong> de rendez-vous prénatal, <strong>80 € pour 2 h</strong> de rendez-vous postnatal et <strong>220 € pour 6 h</strong> de forfait postnatal. Ces prix sont ceux de la doula, pas les recettes de Nidou. <a href="https://www.amandine-doula.fr/tarifs/" target="_blank" rel="noopener noreferrer">Consulter ses tarifs ↗</a>','pink')+'</div><h2 class="sectiontitle">L’opportunité : une marketplace de réservation</h2><div class="cards3">'+card('01 · Aujourd’hui','Trouver une doula','Les annuaires permettent de découvrir des professionnelles et leurs coordonnées ; les démarches de comparaison et de prise de contact restent souvent séparées.','sky')+card('02 · Déjà possible','Réserver sur un site individuel','Certaines doulas proposent déjà calendrier et paiement en ligne sur leur propre site : la réservation numérique n’est donc pas une innovation en soi. <a href="https://doulapma.com/cgv" target="_blank" rel="noopener noreferrer">Exemple documenté ↗</a>','lav')+card('03 · Nidou','Réserver plusieurs offres au même endroit','Nidou vise une plateforme multi-doulas : recherche locale, comparaison des prestations, disponibilités, réservation et règlement dans le même parcours. Aucune marketplace française strictement équivalente n’a été identifiée dans cette recherche non exhaustive.','green')+'</div><h2 class="sectiontitle">Un revenu fondé sur la commission</h2><div class="cards2">'+card('Pour la famille','Prix de la prestation','Hypothèse de travail : une séance à <strong>75 €</strong>. Le tarif est fixé dans l’offre de la doula ; Nidou facilite la transaction et la découverte. Il faut valider le consentement des doulas au modèle.','sun')+card('Pour Nidou','15 % du montant encaissé','Avec une commission de travail de <strong>15 %</strong>, une prestation à 75 € génère <strong>11,25 € de commission brute</strong> pour Nidou. Si les frais de paiement sont à la charge de Nidou, ils sont déduits de ces 11,25 € ; la doula reçoit <strong>63,75 €</strong> avant ses propres charges (hypothèse sans autre frais).','green')+'</div><h2 class="sectiontitle">Exemple d’une réservation à 75 €</h2><div class="budget-scroll"><table class="budget-table"><thead><tr><th>Répartition et frais</th><th>Montant</th><th>Explication</th></tr></thead><tbody><tr><td>Montant payé par les parents</td><td>75,00 €</td><td>Prestation de la doula</td></tr><tr><td>Commission Nidou (15 %)</td><td>11,25 €</td><td>Chiffre d’affaires brut de la plateforme</td></tr><tr><td>Frais de paiement standard (1,5 % + 0,25 €)</td><td>− 1,38 €</td><td>Hypothèse : supportés par Nidou</td></tr><tr class="budget-total"><td>Commission conservée par Nidou après paiement</td><td>≈ 9,88 €</td><td>Avant autres dépenses, taxes et éventuels frais Connect</td></tr><tr><td>Part revenant à la doula</td><td>63,75 €</td><td>Avant ses propres charges</td></tr></tbody></table></div><p class="smallnote">Calcul basé sur le tarif standard des cartes de l’Espace économique européen : <strong>1,5 % + 0,25 €</strong> du montant total de 75 € (frais exacts : 1,375 €, arrondis à l’affichage). <a href="https://stripe.com/fr/pricing" target="_blank" rel="noopener noreferrer">Tarifs Stripe ↗</a>. Selon la configuration de <a href="https://stripe.com/fr/connect/pricing" target="_blank" rel="noopener noreferrer">Stripe Connect ↗</a>, les frais peuvent être prélevés sur les comptes des doulas ou supportés par la plateforme, avec éventuellement des coûts de comptes et de virements. Les montants réels dépendront du contrat et du type de carte.</p><p class="smallnote">Sources : <a href="https://doulas.info/annuaire/" target="_blank" rel="noopener noreferrer">Doulas de France</a>, <a href="https://www.amandine-doula.fr/tarifs/" target="_blank" rel="noopener noreferrer">Amandine Doula</a>, <a href="https://doulapma.com/cgv" target="_blank" rel="noopener noreferrer">exemple de réservation individuelle</a>. Consultation novembre 2026. La recherche concurrentielle n’est pas exhaustive : la présence de concurrents directs reste à surveiller. Le taux de commission de 15 % est une hypothèse pédagogique et non un tarif arrêté.</p></div>',
 materiel:()=>'<div class="shell page">'+hero('Achats & ressources','Un projet digital construit en interne : distinguer ce que Nidou doit réellement décaisser et la valeur du travail apporté par le groupe.','blue','🧾','06 / Préparation financière')+'<div class="cards2">'+card('Budget réellement prévu','1 430 € à décaisser','Hypothèse de départ incluant frais juridiques, hébergement, communication, outils et imprévus. Les investissements sont à ajuster en fonction des devis.','green')+card('Travail apporté par l’équipe','2 850 € valorisés, non décaissés','Développement du MVP : <strong>2 500 €</strong> ; identité visuelle et maquettes : <strong>350 €</strong>. Valorisation pédagogique d’une contribution interne, sans règlement à un prestataire.','lav')+'</div><h2 class="sectiontitle">Liste des achats et contributions</h2><div class="budget-scroll"><table class="budget-table"><thead><tr><th>Poste</th><th>Décaissement prévu</th><th>Valeur interne estimée</th></tr></thead><tbody><tr><td><strong>Développement du MVP</strong><div class="budget-sub">Réalisé par un membre du groupe</div></td><td>0 €</td><td>2 500 €</td></tr><tr><td><strong>Identité visuelle & maquettes</strong><div class="budget-sub">Réalisées en interne</div></td><td>0 €</td><td>350 €</td></tr><tr><td><strong>Relecture juridique / CGU / RGPD</strong><div class="budget-sub">Provision pour accompagnement externe</div></td><td>500 €</td><td>—</td></tr><tr><td><strong>Nom de domaine et hébergement</strong><div class="budget-sub">Première année, selon les services retenus</div></td><td>120 €</td><td>—</td></tr><tr><td><strong>Communication de lancement</strong><div class="budget-sub">Campagnes tests et contenus</div></td><td>450 €</td><td>—</td></tr><tr><td><strong>Outils et supports</strong><div class="budget-sub">Email, stockage, éventuels logiciels payants ; priorité aux offres gratuites</div></td><td>60 €</td><td>—</td></tr><tr><td><strong>Provision pour imprévus</strong><div class="budget-sub">Ajustements techniques et administratifs</div></td><td>300 €</td><td>—</td></tr><tr class="budget-total"><td>Totaux</td><td>1 430 €</td><td>2 850 €</td></tr></tbody></table></div><p class="smallnote"><strong>Attention :</strong> 2 850 € est une valorisation indicative du travail du groupe, pas une facture ni automatiquement une charge comptable. Ne pas l’ajouter aux sorties de trésorerie. Les 1 430 € sont également des hypothèses de projet et non des devis obtenus.</p><h2 class="sectiontitle">Pourquoi si peu de matériel ?</h2><div class="card green"><h3>Une marketplace sans stock ni local</h3><p>Nidou ne vend pas de produits physiques : les doulas indépendantes réalisent leurs propres prestations. Si le groupe dispose déjà d’ordinateurs, d’une connexion et d’outils gratuits, aucun nouvel équipement n’est indispensable. Les 60 € d’outils constituent une petite réserve et peuvent rester à 0 € si les versions gratuites suffisent.</p></div><h2 class="sectiontitle">Dépenses à surveiller ensuite</h2><div class="cards3">'+card('Transaction','Paiement & reversement','Pour une carte EEE standard, Stripe affiche 1,5 % + 0,25 € par transaction. Selon la configuration de Stripe Connect, les frais sont supportés par Nidou ou la doula ; des frais Connect additionnels peuvent s’appliquer. Ces frais variables ne sont pas compris dans les 1 430 € de lancement.','sky')+card('Exploitation','Hébergement & maintenance','Mise à jour, sauvegardes, sécurité, outils et éventuelle assistance : à estimer par mois après le lancement.','lav')+card('Développement commercial','Acquisition de clients','Publicité, contenus et partenariats : dépenses pilotées selon le coût par réservation obtenue.','pink')+'</div></div>',
@@ -400,13 +400,9 @@ equipe:()=>'<div class="shell page">'+hero('Équipe Commando & Marque','Organigr
 +'<div class="logo-frame"><span class="tag">Le Symbole · Cigogne & baluchon</span><img src="assets/logo-nidou.png" alt="Logo Nidou : cigogne portant un drap dans son bec"><div class="logo-mini-row"><img src="assets/logo-nidou.png" alt="Aperçu format icône mobile"><span>Lisible même en format icône mobile (38 px), mémorisable en 1 seconde.</span></div></div>'
 +'<div class="card"><span class="tag">Archétype & Outils de marque</span><h3>L’Archétype : Bienveillante & Experte</h3><p><em>« On n’achète pas ce que vous faites, on achète POURQUOI vous le faites. »</em> Nidou existe pour libérer les jeunes parents de l’épuisement et de la solitude du post-partum, avec un service structuré, rassurant et clé en main.</p><ul style="margin-top:14px"><li><strong>Le Nom :</strong> <strong>Nidou</strong> — contraction de <em>nid</em>, <em>doux</em> et <em>doula</em>. Court, facile à prononcer, vérifiable (INPI + <code>.fr</code> / <code>.com</code>).</li><li><strong>La Typographie :</strong> <strong>Fraunces</strong> (Serif douce & statutaire pour les titres) + <strong>DM Sans</strong> (Sans-Serif moderne et lisible pour le digital).</li><li><strong>Le Logo :</strong> Une <strong>cigogne portant un drap dans son bec</strong> — symbole universel de la naissance, revisité en lignes épurées pour évoquer la douceur, la protection et la sérénité.</li></ul><div class="swatch-row"><span class="swatch"><i style="background:#1b2c4b"></i>Bleu nuit · Sérénité</span><span class="swatch"><i style="background:#4c3d59"></i>Prune doux · Premium</span><span class="swatch"><i style="background:#f7dce9"></i>Rose poudré · Tendresse</span><span class="swatch"><i style="background:#e8def8"></i>Lavande · Calme</span><span class="swatch"><i style="background:#e4f1e9"></i>Sauge · RSE</span></div></div>'
 +'</div>'
-+'<h2 class="sectiontitle">3. Propositions de Base line</h2>'
-+'<div class="baseline-grid">'
-+'<article class="baseline-card recommended"><span class="tag">★ Recommandée · ADN & montée en gamme</span><p class="quote">« L’art d’être bien entourés, dès les premiers instants. »</p><p>Conserve la signature historique de Nidou tout en ajoutant le positionnement premium (« L’art de… ») adapté à la clientèle aisée parisienne.</p></article>'
-+'<article class="baseline-card"><span class="tag">Option 2 · Orientée bénéfice clé en main</span><p class="quote">« Votre cocon post-partum, clé en main. »</p><p>Exprime immédiatement le nouveau modèle de service complet avec doulas salariées.</p></article>'
-+'<article class="baseline-card"><span class="tag">Option 3 · Orientée Pain Point (sommeil)</span><p class="quote">« Dormez sereins, Nidou veille sur vos premiers mois. »</p><p>Répond directement au besoin n°1 remonté en entretien terrain : l’aide nocturne et le repos des parents.</p></article>'
-+'<article class="baseline-card"><span class="tag">Option 4 · Positionnement « Maison »</span><p class="quote">« La maison d’accompagnement des jeunes parents. »</p><p>Codes du luxe et de la conciergerie familiale, très rassurant face aux prescripteurs médicaux.</p></article>'
-+'</div></div>',
++'<h2 class="sectiontitle">3. Base line retenue</h2>'
++'<article class="baseline-card recommended"><span class="tag">★ Base line officielle</span><p class="quote">« Votre cocon post-partum, clé en main. »</p><p>Exprime immédiatement notre positionnement : un accompagnement global, rassurant et clé en main assuré par nos doulas salariées, sans charge mentale pour les jeunes parents.</p></article>'
++'</div>',
 strategie:()=>'<div class="shell page">'+hero('Stratégie commerciale & Prix','Évolution du modèle vers un service complet avec doulas salariées, grille tarifaire et plan de communication Commando.','rose','🎯','Jour 2 · Go-To-Market')
 +'<div class="pivot-banner"><span class="pivot-icon" aria-hidden="true">🔄</span><div><h3>Évolution de la vision (Jour 1 → Jour 2)</h3><p>Les analyses Jour 1 (PESTEL, Porter, SWOT, BMC initial) restent conservées comme base de réflexion. Pour répondre aux exigences d’une <strong>clientèle aisée à Paris</strong>, nous faisons évoluer le modèle : Nidou passe d’une simple mise en relation à un <strong>service complet opéré par des doulas salariées</strong>. Le lancement est concentré à <strong>100 % sur Paris & Ouest parisien</strong> ; l’ouverture de <strong>Bordeaux</strong> est placée en <strong>hypothèse d’expansion N+2 / N+3</strong>, déclenchée uniquement après un exercice complet rentable à Paris (CA ≥ 750 k€ HT, occupation ≥ 85 %, trésorerie nette ≥ 100 k€).</p></div></div>'
 +'<h2 class="sectiontitle">1. Politique de prix — Méthode Startup (Value-Based Pricing)</h2>'
@@ -480,7 +476,7 @@ finance:()=>'<div class="shell page">'+hero('Finance, Financement & CR 3 ans','M
 const doulas=[{name:'Camille',area:'Bordeaux',type:'post',label:'Post-partum',price:75,emoji:'🌷',desc:'Écoute, soutien au quotidien et premiers jours avec bébé.'},{name:'Lina',area:'Mérignac',type:'both',label:'Avant & après',price:80,emoji:'🌼',desc:'Préparation pratique et accompagnement des premières semaines.'},{name:'Manon',area:'Paris',type:'pre',label:'Avant naissance',price:85,emoji:'🪻',desc:'Échanges, confiance et organisation de l’arrivée du bébé.'},{name:'Julie',area:'Lyon',type:'post',label:'Post-partum',price:70,emoji:'☁️',desc:'Présence rassurante et aide à l’organisation familiale.'},{name:'Sarah',area:'Nantes',type:'both',label:'Avant & après',price:75,emoji:'🌙',desc:'Accompagnement personnalisé au rythme de la famille.'},{name:'Emma',area:'Toulouse',type:'post',label:'Post-partum',price:70,emoji:'🧸',desc:'Temps d’écoute et soutien pratique après la naissance.'}];
 function renderProfiles(){const el=document.getElementById('results');if(!el)return;const city=document.getElementById('city').value.trim().toLowerCase(),service=document.getElementById('service').value;const bdx=['bordeaux','mérignac'];const isBdx=city==='bordeaux'||city==='bordeaux métropole';const filtered=doulas.filter(d=>(!city||(isBdx?bdx.includes(d.area.toLowerCase()):d.area.toLowerCase().includes(city)))&&(service==='all'||d.type===service||(service==='post'&&d.type==='both')||(service==='pre'&&d.type==='both')));document.getElementById('count').textContent=filtered.length+' profil'+(filtered.length>1?'s':'')+' de démonstration';el.innerHTML=filtered.map((d,i)=>'<article class="card"><div class="profile"><span class="avatar">'+d.emoji+'</span><div><h3>'+d.name+'</h3><p>📍 '+d.area+' · '+d.label+'</p><p>'+d.desc+'</p><p class="price">À partir de '+d.price+' € / séance</p><button class="cta" data-profile="'+d.name+'">Voir le profil ↗</button></div></div></article>').join('')||'<div class="card"><h3>Aucun résultat dans cette démo</h3><p>Essayez Bordeaux, Paris, Lyon, Nantes, Toulouse ou laissez le champ vide.</p></div>';el.querySelectorAll('[data-profile]').forEach(b=>b.addEventListener('click',()=>showProfile(b.dataset.profile)));}
 function showProfile(name){const d=doulas.find(x=>x.name===name);if(!d)return;const modal=document.createElement('div');modal.className='modalback';modal.innerHTML='<section class="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title"><button class="close" aria-label="Fermer">×</button><span class="demo-label">Profil fictif</span><div style="font-size:2.5rem">'+d.emoji+'</div><h2 id="profile-title" style="font-size:2.5rem;margin:12px 0">'+d.name+'</h2><p>📍 '+d.area+' · '+d.label+'</p><p>'+d.desc+'</p><p><strong>Tarif indicatif : '+d.price+' € / séance</strong></p><p>Dans la version finale, vous pourrez consulter les disponibilités et demander un rendez-vous. Cette démonstration ne collecte aucune donnée.</p><button class="cta close2">Compris</button></section>';document.body.append(modal);const close=()=>{modal.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);modal.querySelector('.close').onclick=close;modal.querySelector('.close2').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});modal.querySelector('.close').focus();}
-function route(){const path=location.hash.replace(/^#\/?/,'').split('?')[0]||'home';const key=pages[path]?path:'home';if(window.unmountNidouSky)window.unmountNidouSky();document.body.classList.toggle('is-home',key==='home');app.innerHTML=pages[key]();document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===key));document.title=(key==='home'?'Nidou':key.toUpperCase()+' — Nidou')+' | Bien entourés';window.scrollTo({top:0,behavior:'instant'});if(key==='home'&&window.mountNidouSky)window.mountNidouSky();if(key==='interface'){renderProfiles();document.getElementById('filter').onclick=renderProfiles;document.getElementById('service').onchange=renderProfiles;document.getElementById('city').onkeydown=e=>{if(e.key==='Enter')renderProfiles()};}}
+function route(){const path=location.hash.replace(/^#\/?/,'').split('?')[0]||'home';const key=pages[path]?path:'home';if(window.unmountNidouSky)window.unmountNidouSky();if(window.unmountNidouStorks)window.unmountNidouStorks();document.body.classList.toggle('is-home',key==='home');app.innerHTML=pages[key]();document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===key));document.title=(key==='home'?'Nidou':key.toUpperCase()+' — Nidou')+' | Bien entourés';window.scrollTo({top:0,behavior:'instant'});if(key==='home'&&window.mountNidouSky)window.mountNidouSky();if(key!=='home'&&window.mountNidouStorks)window.mountNidouStorks();if(key==='interface'){renderProfiles();document.getElementById('filter').onclick=renderProfiles;document.getElementById('service').onchange=renderProfiles;document.getElementById('city').onkeydown=e=>{if(e.key==='Enter')renderProfiles()};}}
 window.addEventListener('hashchange',route);route();
 </script>
 <script type="module">
@@ -875,5 +871,234 @@ function mountNidouSky(){
 
 window.mountNidouSky = mountNidouSky;
 window.unmountNidouSky = unmountNidouSky;
+
+// 3D Animated Storks gliding in the background of inner pages at random intervals
+let cleanupStorks = null;
+
+function unmountNidouStorks(){
+  if(cleanupStorks){ cleanupStorks(); cleanupStorks = null; }
+}
+
+function buildStork3D(mats){
+  const stork = new THREE.Group();
+
+  // Sculpted body
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 22, 18), mats.white);
+  body.scale.set(1.55, 0.72, 0.78);
+  stork.add(body);
+
+  // Tail cone
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.72, 14), mats.lavender);
+  tail.rotation.z = Math.PI * 0.56;
+  tail.position.set(-0.92, -0.02, 0);
+  stork.add(tail);
+
+  // Graceful extended neck
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.17, 0.85, 14), mats.white);
+  neck.rotation.z = -Math.PI * 0.36;
+  neck.position.set(0.95, 0.24, 0);
+  stork.add(neck);
+
+  // Head
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), mats.white);
+  head.position.set(1.36, 0.44, 0);
+  stork.add(head);
+
+  // Small dark eyes
+  const eyeGeo = new THREE.SphereGeometry(0.032, 8, 8);
+  const eyeL = new THREE.Mesh(eyeGeo, mats.plum);
+  eyeL.position.set(1.44, 0.49, 0.16);
+  const eyeR = eyeL.clone();
+  eyeR.position.z = -0.16;
+  stork.add(eyeL, eyeR);
+
+  // Slender beak
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.62, 12), mats.plum);
+  beak.rotation.z = -Math.PI * 0.52;
+  beak.position.set(1.78, 0.40, 0);
+  stork.add(beak);
+
+  // Trailing legs
+  const legGeo = new THREE.CylinderGeometry(0.025, 0.02, 1.05, 8);
+  const legL = new THREE.Mesh(legGeo, mats.plum);
+  legL.rotation.z = Math.PI * 0.44;
+  legL.position.set(-1.18, -0.26, 0.11);
+  const legR = legL.clone();
+  legR.position.z = -0.11;
+  legR.rotation.z = Math.PI * 0.47;
+  stork.add(legL, legR);
+
+  // Swept 3D wing shape
+  const wingShape = new THREE.Shape();
+  wingShape.moveTo(0, 0);
+  wingShape.bezierCurveTo(0.25, 0.12, 0.55, 0.55, 0.35, 1.35);
+  wingShape.bezierCurveTo(0.08, 1.65, -0.25, 1.35, -0.45, 0.72);
+  wingShape.bezierCurveTo(-0.52, 0.35, -0.35, 0.05, 0, 0);
+  const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: 0.055, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 2 });
+  wingGeo.rotateX(Math.PI * 0.5);
+
+  const wingLPivot = new THREE.Group();
+  wingLPivot.position.set(0.05, 0.22, 0.28);
+  const wingL = new THREE.Mesh(wingGeo, mats.lavender);
+  wingL.rotation.y = -0.18;
+  wingLPivot.add(wingL);
+
+  const wingRPivot = new THREE.Group();
+  wingRPivot.position.set(0.05, 0.22, -0.28);
+  const wingR = new THREE.Mesh(wingGeo, mats.lavender);
+  wingR.scale.z = -1;
+  wingR.rotation.y = 0.18;
+  wingRPivot.add(wingR);
+  stork.add(wingLPivot, wingRPivot);
+
+  // Knotted dusty-pink cloth bundle (baluchon) hanging from beak
+  const bundlePivot = new THREE.Group();
+  bundlePivot.position.set(1.94, 0.38, 0);
+  const pouch = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 14), mats.pink);
+  pouch.scale.set(0.95, 1.15, 0.88);
+  pouch.position.set(0, -0.42, 0);
+  const strap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.09, 0.28, 10), mats.pink);
+  strap.position.set(0, -0.14, 0);
+  const ear1 = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), mats.pink);
+  ear1.scale.set(0.7, 1.5, 0.6);
+  ear1.rotation.z = 0.45;
+  ear1.position.set(-0.07, 0.06, 0);
+  const ear2 = ear1.clone();
+  ear2.rotation.z = -0.45;
+  ear2.position.x = 0.07;
+  bundlePivot.add(pouch, strap, ear1, ear2);
+  stork.add(bundlePivot);
+
+  return { group: stork, wingLPivot, wingRPivot, bundlePivot };
+}
+
+function mountNidouStorks(){
+  unmountNidouStorks();
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'nidou-storks';
+  canvas.className = 'nidou-storks-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+
+  let renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'low-power' });
+  }catch(_){ canvas.remove(); return; }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 18);
+
+  const amb = new THREE.AmbientLight(0xfff6fa, 1.15);
+  const key = new THREE.DirectionalLight(0xfff1e6, 1.25);
+  key.position.set(6, 10, 12);
+  const rim = new THREE.DirectionalLight(0xd8c5ff, 0.75);
+  rim.position.set(-8, -4, 6);
+  scene.add(amb, key, rim);
+
+  const mats = {
+    white: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.04 }),
+    lavender: new THREE.MeshStandardMaterial({ color: 0xded2f6, roughness: 0.48, metalness: 0.05 }),
+    pink: new THREE.MeshStandardMaterial({ color: 0xf1b2ce, roughness: 0.5, metalness: 0.04 }),
+    plum: new THREE.MeshStandardMaterial({ color: 0x5c486b, roughness: 0.55, metalness: 0.08 })
+  };
+
+  let halfW = 14;
+  let halfH = 8;
+  const resize = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+    halfW = halfH * camera.aspect;
+  };
+  window.addEventListener('resize', resize);
+  resize();
+
+  const flyers = [];
+  const spawnStork = (delayOffset = 0) => {
+    const dir = Math.random() > 0.45 ? 1 : -1;
+    const scale = 0.62 + Math.random() * 0.45;
+    const built = buildStork3D(mats);
+    const startX = -dir * (halfW + 3.5 + delayOffset);
+    const baseY = (Math.random() - 0.5) * (halfH * 1.45);
+    const z = -1.5 - Math.random() * 5.5;
+    built.group.position.set(startX, baseY, z);
+    built.group.scale.setScalar(scale);
+    // Face flight direction with a slight 3/4 perspective angle so 3D depth shines
+    built.group.rotation.y = dir === 1 ? -0.28 : Math.PI + 0.28;
+    built.group.rotation.x = 0.14;
+    scene.add(built.group);
+    flyers.push({
+      ...built,
+      dir,
+      speed: (2.3 + Math.random() * 1.4) * scale,
+      baseY,
+      phase: Math.random() * Math.PI * 2,
+      flapSpeed: 4.8 + Math.random() * 1.4
+    });
+  };
+
+  let nextSpawnTimer = null;
+  const scheduleNext = (first = false) => {
+    const ms = first ? 1200 : (6500 + Math.random() * 9500);
+    nextSpawnTimer = window.setTimeout(() => {
+      spawnStork(0);
+      // 30% chance of a second companion stork gliding right behind
+      if(Math.random() < 0.30) spawnStork(3.2);
+      scheduleNext(false);
+    }, ms);
+  };
+  scheduleNext(true);
+
+  const clock = new THREE.Clock();
+  let rafId = 0;
+  const tick = () => {
+    rafId = requestAnimationFrame(tick);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+
+    for(let i = flyers.length - 1; i >= 0; i--){
+      const f = flyers[i];
+      f.group.position.x += f.dir * f.speed * dt;
+      const flap = Math.sin(t * f.flapSpeed + f.phase);
+      f.group.position.y = f.baseY + Math.sin(t * 1.6 + f.phase) * 0.35 - flap * 0.08;
+      f.group.rotation.z = f.dir * (Math.cos(t * 1.6 + f.phase) * 0.05);
+
+      f.wingLPivot.rotation.x = flap * 0.62 - 0.15;
+      f.wingRPivot.rotation.x = -flap * 0.62 + 0.15;
+      f.bundlePivot.rotation.z = Math.sin(t * f.flapSpeed + f.phase - 0.7) * 0.16;
+
+      if(Math.abs(f.group.position.x) > halfW + 7){
+        scene.remove(f.group);
+        f.group.traverse(o => { if(o.geometry) o.geometry.dispose(); });
+        flyers.splice(i, 1);
+      }
+    }
+    renderer.render(scene, camera);
+  };
+  tick();
+
+  cleanupStorks = () => {
+    cancelAnimationFrame(rafId);
+    if(nextSpawnTimer) clearTimeout(nextSpawnTimer);
+    window.removeEventListener('resize', resize);
+    flyers.forEach(f => {
+      scene.remove(f.group);
+      f.group.traverse(o => { if(o.geometry) o.geometry.dispose(); });
+    });
+    Object.values(mats).forEach(m => m.dispose());
+    renderer.dispose();
+    canvas.remove();
+  };
+}
+
+window.mountNidouStorks = mountNidouStorks;
+window.unmountNidouStorks = unmountNidouStorks;
 if(document.getElementById('nidou-sky')) mountNidouSky();
+else mountNidouStorks();
 </script></body></html>
