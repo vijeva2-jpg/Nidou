@@ -365,6 +365,41 @@ body:not(.is-home) #app,body:not(.is-home) .footer{position:relative;z-index:1}
 @media(max-width:920px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.brand-showcase{grid-template-columns:1fr}}
 @media(max-width:720px){.team-grid,.baseline-grid{grid-template-columns:1fr}.pivot-banner{flex-direction:column;gap:10px}}
 @media(max-width:480px){.kpi-grid{grid-template-columns:1fr}}
+/* Accueil mobile — Option A : Prototype pleine largeur + 5 rangées symétriques compactes */
+@media(max-width:650px){
+  .launch{min-height:100svh;padding:24px 16px max(20px,env(safe-area-inset-bottom));justify-content:center}
+  .launch-center{width:min(100%,420px);margin:auto}
+  .launch-crest{width:84px;margin:0 auto 6px}
+  .launch-logo{font-size:clamp(3.6rem,15vw,4.7rem);line-height:.98}
+  .launch-subtitle{font-size:.88rem;line-height:1.4;margin:6px 0 18px}
+  .orbit-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:410px;height:auto;gap:10px}
+  .orbit-menu:before{display:none}
+  .orbit-item,.orbit-item:nth-child(n){
+    position:relative;left:auto;top:auto;transform:none;
+    width:100%;height:auto;min-height:58px;max-width:none;
+    flex-direction:row;justify-content:flex-start;align-items:center;
+    border-radius:19px;padding:11px 13px;gap:10px;text-align:left;
+    box-shadow:0 8px 22px #10162d38;
+  }
+  .orbit-item:hover,.orbit-item:focus-visible{width:100%;height:auto;transform:translateY(-2px);box-shadow:0 12px 26px #10162d55}
+  .orbit-item:first-child{
+    grid-column:1 / -1;justify-content:center;min-height:62px;padding:13px 16px;
+    border-color:#ffffffdd;box-shadow:0 12px 28px #10162d4d;
+  }
+  .orbit-item:first-child .orbit-label{font-size:.96rem}
+  .orbit-icon{font-size:1.45rem;min-height:24px;flex:0 0 auto}
+  .orbit-label,.orbit-item:hover .orbit-label,.orbit-item:focus-visible .orbit-label{
+    opacity:1;max-height:none;max-width:none;overflow:visible;
+    font-size:.83rem;line-height:1.2;letter-spacing:.01em;
+  }
+  .orbit-hint{display:none}
+  .launch-bottom{position:relative;bottom:auto;left:auto;right:auto;margin:18px 0 0;font-size:.69rem}
+}
+@media(max-width:360px){
+  .orbit-item,.orbit-item:nth-child(n){padding:10px;gap:8px;min-height:54px}
+  .orbit-icon{font-size:1.3rem}
+  .orbit-label,.orbit-item:hover .orbit-label,.orbit-item:focus-visible .orbit-label{font-size:.76rem}
+}
 </style></head><body>
 <header class="nav"><div class="shell navinner"><a class="brand" href="#/" aria-label="Nidou, retour à l’accueil">nidou<span class="dot">.</span></a><nav class="links" aria-label="Navigation principale"><a href="#/" data-nav="home" title="Accueil"><span class="nav-icon" aria-hidden="true">🏠</span><span>Accueil</span></a><a href="#/interface" data-nav="interface" title="Prototype"><span class="nav-icon" aria-hidden="true">🧸</span><span>Prototype</span></a><a href="#/swot" data-nav="swot" title="SWOT"><span class="nav-icon" aria-hidden="true">🧩</span><span>SWOT</span></a><a href="#/porter" data-nav="porter" title="Porter"><span class="nav-icon" aria-hidden="true">⚖️</span><span>Porter</span></a><a href="#/pestel" data-nav="pestel" title="PESTEL"><span class="nav-icon" aria-hidden="true">🌍</span><span>PESTEL</span></a><a href="#/bmc" data-nav="bmc" title="BMC"><span class="nav-icon" aria-hidden="true">🧱</span><span>BMC</span></a><a href="#/concurrents" data-nav="concurrents" title="Concurrents"><span class="nav-icon" aria-hidden="true">🔎</span><span>Concurrents</span></a><a href="#/materiel" data-nav="materiel" title="Budget & achats"><span class="nav-icon" aria-hidden="true">💰</span><span>Budget & achats</span></a><a href="#/interview" data-nav="interview" title="Entretien terrain"><span class="nav-icon" aria-hidden="true">💬</span><span>Entretien</span></a><a href="#/equipe" data-nav="equipe" title="Équipe & Marque"><span class="nav-icon" aria-hidden="true">🦢</span><span>Équipe & Marque</span></a><a href="#/strategie" data-nav="strategie" title="Stratégie & Prix"><span class="nav-icon" aria-hidden="true">🎯</span><span>Stratégie & Prix</span></a><a href="#/finance" data-nav="finance" title="Finance & CR 3 ans"><span class="nav-icon" aria-hidden="true">📊</span><span>Finance & CR</span></a></nav></div></header>
 <main id="app"></main>
@@ -578,8 +613,9 @@ function mountNidouSky(){
   auroraMesh.frustumCulled = false;
   scene.add(auroraMesh);
 
-  // 2. Deep Twinkling Starfield (1400 stars)
-  const starCount = 1400;
+  // 2. Deep Twinkling Starfield (adapted for mobile battery/60fps)
+  const isMobile = window.innerWidth <= 768;
+  const starCount = isMobile ? 520 : 1400;
   const starPos = new Float32Array(starCount * 3);
   const starCol = new Float32Array(starCount * 3);
   const starSize = new Float32Array(starCount);
@@ -642,7 +678,7 @@ function mountNidouSky(){
   scene.add(stars);
 
   // 3. 3D Orbital Stardust Ring framing the menu
-  const ringCount = 340;
+  const ringCount = isMobile ? 160 : 340;
   const ringPos = new Float32Array(ringCount * 3);
   const ringCol = new Float32Array(ringCount * 3);
   const ringSize = new Float32Array(ringCount);
@@ -668,7 +704,7 @@ function mountNidouSky(){
   scene.add(ringPoints);
 
   // 4. Interactive Constellation Network (Nodes + Dynamic Filaments)
-  const nodeCount = 62;
+  const nodeCount = isMobile ? 30 : 62;
   const nodes = [];
   const nodePos = new Float32Array(nodeCount * 3);
   const nodeCol = new Float32Array(nodeCount * 3);
@@ -732,7 +768,9 @@ function mountNidouSky(){
     outVec.copy(camera.position).add(dir.multiplyScalar(dist));
   };
 
+  let pointerMoved = false;
   const onPointerMove = (e) => {
+    pointerMoved = true;
     const rect = section.getBoundingClientRect();
     mouseNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     mouseNdc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -768,6 +806,11 @@ function mountNidouSky(){
   const tick = () => {
     rafId = requestAnimationFrame(tick);
     const t = clock.getElapsedTime();
+
+    if(isMobile && !pointerMoved){
+      mouseNdc.x = Math.sin(t * 0.35) * 0.35;
+      mouseNdc.y = Math.cos(t * 0.28) * 0.25;
+    }
 
     smoothMouse.x += (mouseNdc.x - smoothMouse.x) * 0.055;
     smoothMouse.y += (mouseNdc.y - smoothMouse.y) * 0.055;
