@@ -21,12 +21,11 @@ Site vitrine statique et étude stratégique de la plateforme fictive **Nidou**,
 ## Lancer localement
 Ouvrir `index.html` dans un navigateur ou lancer un serveur statique (`python -m http.server 8000`).
 
-## Déployer avec Cloudflare Pages
-- Brancher le dépôt GitHub `vijeva2-jpg/Nidou`.
-- Framework preset : **None**.
-- Build command : **aucune**.
-- Build output directory : **/** (racine du dépôt).
-- Les pages utilisent des routes hash pour fonctionner sans configuration de redirection.
+## Déployer avec Cloudflare Workers (Static Assets)
+- Brancher le dépôt GitHub `vijeva2-jpg/Nidou` sur un Worker Cloudflare.
+- La configuration est définie dans `wrangler.jsonc` (actifs statiques servis depuis la racine `.` en mode `single-page-application`).
+- Le fichier `.assetsignore` exclut les fichiers de dépôt et de configuration (`README.md`, `wrangler.jsonc`, `.git/`, etc.) des ressources publiques.
+- Les pages utilisent des routes hash (`/#/...`) pour fonctionner aussi bien en local que déployées.
 
 ## Direction artistique
 Palette pastel « baby » : rose poudré, bleu layette, lavande, jaune beurre et prune doux pour les textes. Illustrations vectorielles intégrées sans dépendance d'image.
